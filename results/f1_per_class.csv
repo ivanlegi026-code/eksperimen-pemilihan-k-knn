@@ -1,0 +1,17 @@
+dataset,k,is_best_k,class_index,class_name,f1_pct
+Iris,1,False,0,setosa,98.9899
+Iris,1,False,1,versicolor,90.0000
+Iris,1,False,2,virginica,91.0891
+Iris,15,True,0,setosa,100.0000
+Iris,15,True,1,versicolor,92.9293
+Iris,15,True,2,virginica,93.0693
+Wine,1,False,0,class_0,95.9350
+Wine,1,False,1,class_1,94.0299
+Wine,1,False,2,class_2,96.9697
+Wine,31,True,0,class_0,98.3333
+Wine,31,True,1,class_1,97.1014
+Wine,31,True,2,class_2,97.9592
+Breast Cancer,1,False,0,malignant,93.5252
+Breast Cancer,1,False,1,benign,96.2552
+Breast Cancer,9,True,0,malignant,95.6522
+Breast Cancer,9,True,1,benign,97.5138

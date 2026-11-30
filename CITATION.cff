@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Jika Anda memakai kode atau hasil dalam repositori ini, mohon sitasi sebagai berikut."
+title: "Kode dan data hasil eksperimen: Pengaruh Nilai K pada KNN terhadap Akurasi Klasifikasi Dataset Publik"
+type: software
+authors:
+  - family-names: Gosal
+    given-names: Mark Toar
+    affiliation: "Program Studi Teknik Informatika, Universitas Sam Ratulangi, Manado"
+  - family-names: Legi
+    given-names: Ivan Jason
+    affiliation: "Program Studi Teknik Informatika, Universitas Sam Ratulangi, Manado"
+  - family-names: Yusupa
+    given-names: Ade
+    affiliation: "Program Studi Teknik Informatika, Universitas Sam Ratulangi, Manado"
+  - family-names: Diane
+    given-names: Sary
+    affiliation: "Program Studi Teknik Informatika, Universitas Sam Ratulangi, Manado"
+repository-code: "https://github.com/ivanlegi026-code/eksperimen-pemilihan-k-knn"
+license: MIT
+date-released: "2026-11-29"
+keywords:
+  - k-nearest neighbor
+  - nilai k
+  - repeated cross-validation
+  - nested cross-validation
+  - uji Friedman
+  - uji Wilcoxon

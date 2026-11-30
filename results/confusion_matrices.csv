@@ -1,0 +1,45 @@
+dataset,k,true_class,predicted_class,count
+Iris,1,setosa,setosa,49
+Iris,1,setosa,versicolor,1
+Iris,1,setosa,virginica,0
+Iris,1,versicolor,setosa,0
+Iris,1,versicolor,versicolor,45
+Iris,1,versicolor,virginica,5
+Iris,1,virginica,setosa,0
+Iris,1,virginica,versicolor,4
+Iris,1,virginica,virginica,46
+Iris,15,setosa,setosa,50
+Iris,15,setosa,versicolor,0
+Iris,15,setosa,virginica,0
+Iris,15,versicolor,setosa,0
+Iris,15,versicolor,versicolor,46
+Iris,15,versicolor,virginica,4
+Iris,15,virginica,setosa,0
+Iris,15,virginica,versicolor,3
+Iris,15,virginica,virginica,47
+Wine,1,class_0,class_0,59
+Wine,1,class_0,class_1,0
+Wine,1,class_0,class_2,0
+Wine,1,class_1,class_0,5
+Wine,1,class_1,class_1,63
+Wine,1,class_1,class_2,3
+Wine,1,class_2,class_0,0
+Wine,1,class_2,class_1,0
+Wine,1,class_2,class_2,48
+Wine,31,class_0,class_0,59
+Wine,31,class_0,class_1,0
+Wine,31,class_0,class_2,0
+Wine,31,class_1,class_0,2
+Wine,31,class_1,class_1,67
+Wine,31,class_1,class_2,2
+Wine,31,class_2,class_0,0
+Wine,31,class_2,class_1,0
+Wine,31,class_2,class_2,48
+Breast Cancer,1,malignant,malignant,195
+Breast Cancer,1,malignant,benign,17
+Breast Cancer,1,benign,malignant,10
+Breast Cancer,1,benign,benign,347
+Breast Cancer,9,malignant,malignant,198
+Breast Cancer,9,malignant,benign,14
+Breast Cancer,9,benign,malignant,4
+Breast Cancer,9,benign,benign,353

@@ -1,0 +1,139 @@
+dataset,analysis,group1,group2,statistic,p_value,eta_squared,meandiff,reject_h0,note
+Iris,anova,,,2.160295487,0.02258923617,0.01926078633,,,eksploratif; independensi tidak terpenuhi
+Iris,tukey_hsd,1,3,,1,,-0.1333,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,1,5,,1,,0.4,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,1,7,,0.8292,,1.2667,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,1,9,,0.8292,,1.2667,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,1,11,,0.8292,,1.2667,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,1,15,,0.1863,,2.0667,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,1,21,,1,,0.2667,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,1,25,,0.9901,,0.8,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,1,31,,0.9996,,-0.5333,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,3,5,,0.9996,,0.5333,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,3,7,,0.7286,,1.4,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,3,9,,0.7286,,1.4,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,3,11,,0.7286,,1.4,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,3,15,,0.1231,,2.2,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,3,21,,1,,0.4,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,3,25,,0.9713,,0.9333,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,3,31,,1,,-0.4,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,5,7,,0.9826,,0.8667,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,5,9,,0.9826,,0.8667,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,5,11,,0.9826,,0.8667,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,5,15,,0.4887,,1.6667,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,5,21,,1,,-0.1333,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,5,25,,1,,0.4,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,5,31,,0.9713,,-0.9333,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,7,9,,1,,-0,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,7,11,,1,,0,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,7,15,,0.9901,,0.8,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,7,21,,0.9552,,-1,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,7,25,,0.9999,,-0.4667,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,7,31,,0.3719,,-1.8,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,9,11,,1,,0,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,9,15,,0.9901,,0.8,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,9,21,,0.9552,,-1,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,9,25,,0.9999,,-0.4667,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,9,31,,0.3719,,-1.8,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,11,15,,0.9901,,0.8,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,11,21,,0.9552,,-1,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,11,25,,0.9999,,-0.4667,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,11,31,,0.3719,,-1.8,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,15,21,,0.3719,,-1.8,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,15,25,,0.8292,,-1.2667,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,15,31,,0.0276,,-2.6,True,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,21,25,,0.9996,,0.5333,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,21,31,,0.9901,,-0.8,False,eksploratif; tidak dipakai untuk keputusan
+Iris,tukey_hsd,25,31,,0.7816,,-1.3333,False,eksploratif; tidak dipakai untuk keputusan
+Wine,anova,,,2.495933421,0.008002077957,0.02218687685,,,eksploratif; independensi tidak terpenuhi
+Wine,tukey_hsd,1,3,,1,,0.281,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,1,5,,0.4258,,1.2876,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,1,7,,0.2934,,1.4085,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,1,9,,0.3585,,1.3464,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,1,11,,0.4181,,1.2941,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,1,15,,0.1932,,1.5229,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,1,21,,0.1232,,1.6307,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,1,25,,0.0437,,1.8431,True,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,1,31,,0.0167,,2.0131,True,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,3,5,,0.7628,,1.0065,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,3,7,,0.6228,,1.1275,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,3,9,,0.6972,,1.0654,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,3,11,,0.7558,,1.0131,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,3,15,,0.4809,,1.2418,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,3,21,,0.3549,,1.3497,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,3,25,,0.1651,,1.5621,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,3,31,,0.077,,1.732,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,5,7,,1,,0.1209,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,5,9,,1,,0.0588,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,5,11,,1,,0.0065,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,5,15,,1,,0.2353,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,5,21,,0.9999,,0.3431,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,5,25,,0.9939,,0.5556,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,5,31,,0.9609,,0.7255,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,7,9,,1,,-0.0621,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,7,11,,1,,-0.1144,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,7,15,,1,,0.1144,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,7,21,,1,,0.2222,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,7,25,,0.9991,,0.4346,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,7,31,,0.9886,,0.6046,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,9,11,,1,,-0.0523,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,9,15,,1,,0.1765,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,9,21,,1,,0.2843,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,9,25,,0.9974,,0.4967,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,9,31,,0.9776,,0.6667,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,11,15,,1,,0.2288,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,11,21,,0.9999,,0.3366,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,11,25,,0.9944,,0.549,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,11,31,,0.9631,,0.719,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,15,21,,1,,0.1078,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,15,25,,0.9999,,0.3203,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,15,31,,0.9976,,0.4902,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,21,25,,1,,0.2124,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,21,31,,0.9997,,0.3824,False,eksploratif; tidak dipakai untuk keputusan
+Wine,tukey_hsd,25,31,,1,,0.1699,False,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,anova,,,6.908213722,1.068301684e-09,0.05909091844,,,eksploratif; independensi tidak terpenuhi
+Breast Cancer,tukey_hsd,1,3,,0.0009,,1.615,True,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,1,5,,0.0006,,1.6497,True,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,1,7,,0.0137,,1.3503,True,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,1,9,,0.0004,,1.6852,True,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,1,11,,0.0013,,1.5799,True,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,1,15,,0.1982,,1.0006,False,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,1,21,,0.964,,0.4727,False,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,1,25,,1,,0.1566,False,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,1,31,,1,,0.1382,False,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,3,5,,1,,0.0348,False,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,3,7,,0.9995,,-0.2647,False,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,3,9,,1,,0.0702,False,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,3,11,,1,,-0.0351,False,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,3,15,,0.8363,,-0.6143,False,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,3,21,,0.0774,,-1.1422,False,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,3,25,,0.0048,,-1.4583,True,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,3,31,,0.004,,-1.4768,True,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,5,7,,0.9987,,-0.2995,False,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,5,9,,1,,0.0354,False,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,5,11,,1,,-0.0699,False,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,5,15,,0.7864,,-0.6491,False,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,5,21,,0.0596,,-1.177,False,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,5,25,,0.0034,,-1.4931,True,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,5,31,,0.0028,,-1.5116,True,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,7,9,,0.9969,,0.3349,False,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,7,11,,0.9999,,0.2296,False,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,7,15,,0.9957,,-0.3496,False,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,7,21,,0.377,,-0.8775,False,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,7,25,,0.0524,,-1.1936,False,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,7,31,,0.0452,,-1.2121,True,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,9,11,,1,,-0.1053,False,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,9,15,,0.7292,,-0.6845,False,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,9,21,,0.0451,,-1.2124,True,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,9,25,,0.0023,,-1.5285,True,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,9,31,,0.0019,,-1.547,True,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,11,15,,0.8795,,-0.5793,False,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,11,21,,0.0996,,-1.1071,False,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,11,25,,0.0068,,-1.4232,True,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,11,31,,0.0057,,-1.4417,True,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,15,21,,0.9287,,-0.5279,False,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,15,25,,0.436,,-0.844,False,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,15,31,,0.403,,-0.8625,False,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,21,25,,0.998,,-0.3161,False,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,21,31,,0.9969,,-0.3346,False,eksploratif; tidak dipakai untuk keputusan
+Breast Cancer,tukey_hsd,25,31,,1,,-0.0185,False,eksploratif; tidak dipakai untuk keputusan

@@ -1,0 +1,8 @@
+# Versi persis sesuai subbab "Instrumen dan Pengukuran Waktu" pada naskah.
+# Python 3.14.5 dilaporkan pada naskah; pipeline ini juga diuji ulang pada Python 3.12
+# dengan versi paket di bawah ini dan menghasilkan angka yang sama (lihat README, bagian Verifikasi).
+numpy==2.4.6
+pandas==3.0.3
+scipy==1.17.1
+scikit-learn==1.9.0
+statsmodels==0.15.0

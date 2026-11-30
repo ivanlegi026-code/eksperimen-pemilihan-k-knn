@@ -1,0 +1,41 @@
+dataset,k,mean_rank
+Iris,1,5.980000
+Iris,3,5.980000
+Iris,5,5.690000
+Iris,7,5.135000
+Iris,9,5.145000
+Iris,11,5.160000
+Iris,15,4.630000
+Iris,21,5.820000
+Iris,25,5.380000
+Iris,31,6.080000
+Wine,1,6.410000
+Wine,3,6.215000
+Wine,5,5.500000
+Wine,7,5.430000
+Wine,9,5.450000
+Wine,11,5.465000
+Wine,15,5.365000
+Wine,21,5.255000
+Wine,25,5.030000
+Wine,31,4.880000
+Breast Cancer,1,6.890000
+Breast Cancer,3,4.410000
+Breast Cancer,5,4.345000
+Breast Cancer,7,4.915000
+Breast Cancer,9,4.225000
+Breast Cancer,11,4.415000
+Breast Cancer,15,5.445000
+Breast Cancer,21,6.375000
+Breast Cancer,25,6.960000
+Breast Cancer,31,7.020000
+Rata-rata tiga dataset,1,6.426667
+Rata-rata tiga dataset,3,5.535000
+Rata-rata tiga dataset,5,5.178333
+Rata-rata tiga dataset,7,5.160000
+Rata-rata tiga dataset,9,4.940000
+Rata-rata tiga dataset,11,5.013333
+Rata-rata tiga dataset,15,5.146667
+Rata-rata tiga dataset,21,5.816667
+Rata-rata tiga dataset,25,5.790000
+Rata-rata tiga dataset,31,5.993333

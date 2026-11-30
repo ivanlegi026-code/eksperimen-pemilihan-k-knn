@@ -1,0 +1,4 @@
+dataset,k_star,main_accuracy_k_star,nested_accuracy_main,diff_main,nested_accuracy_min,nested_accuracy_max,diff_min,diff_max,improvement_main_eval_vs_k1,improvement_nested_main,improvement_nested_min,improvement_nested_max,most_frequent_k_main,most_frequent_k_main_pct,n_distinct_k_main,selected_equals_k_star_main_pct,selected_equals_k_star_pooled_pct,sd_of_repeat_means_main,n_realizations
+Iris,15,96.533333,95.000000,1.533333,95.000000,95.466667,1.066666,1.533333,2.066666,0.533333,0.533333,1.000000,9,27.000000,7,5.000000,6.600000,0.720082,5
+Wine,31,97.411765,96.401961,1.009804,96.287582,96.970588,0.441177,1.124183,2.013072,1.003268,0.888889,1.571895,25,26.000000,10,14.000000,16.600000,1.144304,5
+Breast Cancer,9,96.854950,96.520677,0.334273,96.520677,96.732143,0.122807,0.334273,1.685151,1.350878,1.350878,1.562344,3,27.000000,7,22.000000,19.400000,0.369273,5
