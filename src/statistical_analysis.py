@@ -11,6 +11,15 @@ Unit analisis (lihat subbab "Unit Analisis dan Struktur Data Statistik" pada nas
   satuan observasi = 1 lipatan; satuan analisis untuk Friedman/Wilcoxon = rata-rata 10 lipatan
   per pengulangan (seed). Matriks uji berukuran 10 blok (seed) x 10 perlakuan (k).
 
+Catatan pembulatan (penting untuk reproduksibilitas):
+  * Friedman dan peringkat per lipatan memakai rata-rata pengulangan yang dibulatkan 10 desimal,
+    agar derau floating-point tidak memecah nilai yang secara eksak sama (ties).
+  * Wilcoxon TIDAK mengurangkan rata-rata yang sudah dibulatkan. Selisih dihitung dari rata-rata
+    mentah, lalu selisihnya saja yang dibulatkan 10 desimal:
+        d = (raw_mean_best - raw_mean_k).round(10)
+    Dengan cara ini, selisih sejati yang sama tetap menjadi nilai kembar dan peringkat rata-rata
+    untuk ties dihitung dengan benar.
+
 Jalankan:  python src/statistical_analysis.py
 """
 from __future__ import annotations
@@ -27,14 +36,22 @@ from knn_experiment import K_VALUES, RESULTS_DIR
 ALPHA_FAMILY = 0.05
 N_COMPARISONS = len(K_VALUES) - 1            # k terbaik vs 9 nilai k lain
 ALPHA_BONF = ALPHA_FAMILY / N_COMPARISONS    # 0,05/9 = 0,00556
+ROUND_DECIMALS = 10
 
 
-def repeat_mean_matrix(g: pd.DataFrame) -> pd.DataFrame:
-    """Matriks 10 blok (seed) x 10 perlakuan (k): rata-rata 10 lipatan per seed (Persamaan 3)."""
+def repeat_mean_matrix(g: pd.DataFrame, *, round_decimals: int | None = ROUND_DECIMALS) -> pd.DataFrame:
+    """Matriks 10 blok (seed) x 10 perlakuan (k): rata-rata 10 lipatan per seed (Persamaan 3).
+
+    round_decimals=None mengembalikan rata-rata mentah (presisi penuh). Pembulatan deret hanya
+    dipakai untuk Friedman dan peringkat per lipatan; Wilcoxon memakai rata-rata mentah dan
+    membulatkan selisih antar-perlakuan (lihat main()).
+    """
     M = g.pivot_table(index="seed", columns="k", values="accuracy", aggfunc="mean")[K_VALUES]
-    # Pembulatan 10 desimal sebelum uji peringkat (Friedman DAN Wilcoxon): derau floating-point
+    if round_decimals is None:
+        return M
+    # Pembulatan 10 desimal untuk Friedman dan peringkat per lipatan: derau floating-point
     # ~1e-14 pada rata-rata 10 lipatan dapat memecah nilai yang secara eksak sama (ties).
-    return M.round(10)
+    return M.round(round_decimals)
 
 
 def friedman_uncorrected(M: np.ndarray) -> float:
@@ -80,7 +97,8 @@ def main() -> None:
     fried_rows, wil_rows, rank_rows, sw_rows = [], [], [], []
 
     for ds, g in df.groupby("dataset", sort=False):
-        M = repeat_mean_matrix(g)
+        M_raw = repeat_mean_matrix(g, round_decimals=None)   # presisi penuh, untuk Wilcoxon
+        M = M_raw.round(ROUND_DECIMALS)                      # untuk Friedman dan peringkat
         n_blocks, n_treat = M.shape
 
         # k terbaik = rata-rata tertinggi dari 100 nilai lipatan (data yang sama dengan pengujian)
@@ -99,16 +117,19 @@ def main() -> None:
         ))
 
         # ---- Wilcoxon signed-rank dua sisi: k terbaik vs 9 nilai k lain ----
-        best_vec = M[best_k].round(10).to_numpy()          # bulatkan 10 desimal (derau floating-point)
+        # Selisih dihitung dari rata-rata MENTAH, lalu selisihnya dibulatkan 10 desimal.
+        # Jangan membulatkan best_vec/other lebih dulu: dua selisih sejati yang sama dapat
+        # berbeda ~1e-10 akibat pembulatan masing-masing rata-rata, sehingga ties pecah dan
+        # peringkat rata-rata (serta W dan p) berubah.
+        best_raw = M_raw[best_k].to_numpy()
         for k in K_VALUES:
             if k == best_k:
                 continue
-            other = M[k].round(10).to_numpy()
-            diff = best_vec - other
+            diff = np.round(best_raw - M_raw[k].to_numpy(), ROUND_DECIMALS)
             n_eff = int(np.count_nonzero(diff))
-            res = stats.wilcoxon(best_vec, other, zero_method="wilcox",
+            res = stats.wilcoxon(diff, zero_method="wilcox",
                                  alternative="two-sided", method="auto")
-            res_approx = stats.wilcoxon(best_vec, other, zero_method="wilcox",
+            res_approx = stats.wilcoxon(diff, zero_method="wilcox",
                                         alternative="two-sided", method="approx")
             p_raw = float(res.pvalue)
             p_corr = min(1.0, N_COMPARISONS * p_raw)
@@ -123,7 +144,8 @@ def main() -> None:
                 cannot_be_significant=bool(p_min >= ALPHA_BONF),   # tanda † pada Tabel 5
                 p_raw_normal_approx=float(res_approx.pvalue),
                 decision_changes_under_approx=bool((p_raw < ALPHA_BONF) != (res_approx.pvalue < ALPHA_BONF)),
-                mean_diff_points=float(np.mean(diff)),
+                # deskriptif: selisih rata-rata mentah (bukan selisih yang sudah dibulatkan)
+                mean_diff_points=float(np.mean(best_raw - M_raw[k].to_numpy())),
             ))
 
         # ---- Peringkat rata-rata per lipatan (1 = terbaik), rata-rata atas 100 lipatan ----

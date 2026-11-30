@@ -1,7 +1,9 @@
 """Memeriksa bahwa berkas di results/ cocok dengan angka yang dilaporkan pada naskah.
 
 Setiap pemeriksaan membandingkan nilai hasil eksekusi dengan nilai yang tertulis pada naskah
-(pembulatan sesuai tabel naskah). Kolom waktu tidak diperiksa karena bergantung pada perangkat.
+(pembulatan sesuai tabel naskah), ditambah pemeriksaan internal Wilcoxon: selisih dihitung dari
+rata-rata per seed mentah, lalu W/p diverifikasi ulang dengan permutasi tanda eksak dan peringkat
+rata-rata untuk ties. Kolom waktu tidak diperiksa karena bergantung pada perangkat.
 
 Jalankan SETELAH ketiga skrip lain:  python src/verify_reproduction.py
 Keluar dengan kode 0 jika semua cocok, 1 jika ada yang berbeda.
@@ -9,9 +11,11 @@ Keluar dengan kode 0 jika semua cocok, 1 jika ada yang berbeda.
 from __future__ import annotations
 
 import sys
+from itertools import product
 
 import numpy as np
 import pandas as pd
+from scipy import stats
 
 from knn_experiment import K_VALUES, RESULTS_DIR
 
@@ -25,6 +29,27 @@ def check(label: str, got: float, want: float, tol: float) -> None:
     n_checks += 1
     if not np.isfinite(got) or abs(got - want) > tol:
         fails.append(f"{label}: hasil={got!r} naskah={want!r}")
+
+
+def wilcoxon_exact_from_diffs(d: np.ndarray) -> tuple[int, float, float]:
+    """Hitung W dan p dua sisi dari permutasi tanda eksak, dengan peringkat rata-rata untuk ties.
+
+    d harus sudah merupakan selisih akhir (mis. dibulatkan 10 desimal). Fungsi ini tidak
+    memakai scipy.stats.wilcoxon sehingga dapat mendeteksi kesalahan pembulatan/tie ranking.
+    """
+    d = np.asarray(d, dtype=float)
+    d = d[d != 0]
+    n = d.size
+    if n == 0:
+        return 0, 0.0, 1.0
+    ranks = stats.rankdata(np.abs(d))
+    s_obs = float(ranks[d > 0].sum())
+    w = min(s_obs, float(ranks.sum()) - s_obs)
+    sums = np.fromiter((float(ranks[np.asarray(s) > 0].sum())
+                        for s in product((1, -1), repeat=n)),
+                       dtype=float, count=2 ** n)
+    p = min(1.0, 2.0 * min(np.mean(sums <= s_obs), np.mean(sums >= s_obs)))
+    return n, w, float(p)
 
 
 # ------------------------------------------------------------------ Tabel 3 (akurasi, simpangan baku)
@@ -67,10 +92,10 @@ T5 = {  # (dataset, k_lawan): (n_efektif, W, p_mentah)
     ("Iris", 1): (10, 0.0, 0.00195), ("Iris", 3): (10, 0.0, 0.00195), ("Iris", 5): (9, 0.0, 0.00391),
     ("Iris", 7): (9, 2.5, 0.01953), ("Iris", 9): (9, 2.5, 0.01953), ("Iris", 11): (7, 0.0, 0.01562),
     ("Iris", 21): (8, 0.0, 0.00781), ("Iris", 25): (9, 0.0, 0.00391), ("Iris", 31): (10, 0.0, 0.00195),
-    ("Wine", 1): (10, 0.0, 0.00195), ("Wine", 3): (10, 0.0, 0.00195), ("Wine", 5): (9, 3.5, 0.02344),
-    ("Wine", 7): (9, 9.0, 0.12891), ("Wine", 9): (9, 5.0, 0.03516), ("Wine", 11): (8, 3.0, 0.03906),
-    ("Wine", 15): (10, 14.5, 0.19727), ("Wine", 21): (10, 14.5, 0.20117), ("Wine", 25): (7, 8.0, 0.37500),
-    ("Breast Cancer", 1): (10, 0.0, 0.00195), ("Breast Cancer", 3): (10, 22.5, 0.64258),
+    ("Wine", 1): (10, 0.0, 0.00195), ("Wine", 3): (10, 0.0, 0.00195), ("Wine", 5): (9, 2.5, 0.01953),
+    ("Wine", 7): (9, 9.0, 0.12891), ("Wine", 9): (9, 5.0, 0.04688), ("Wine", 11): (8, 3.0, 0.03906),
+    ("Wine", 15): (10, 14.5, 0.19727), ("Wine", 21): (10, 14.0, 0.17773), ("Wine", 25): (7, 8.0, 0.40625),
+    ("Breast Cancer", 1): (10, 0.0, 0.00195), ("Breast Cancer", 3): (10, 23.0, 0.69922),
     ("Breast Cancer", 5): (5, 4.0, 0.50000), ("Breast Cancer", 7): (10, 0.0, 0.00195),
     ("Breast Cancer", 11): (7, 6.0, 0.26562), ("Breast Cancer", 15): (10, 0.0, 0.00195),
     ("Breast Cancer", 21): (10, 0.0, 0.00195), ("Breast Cancer", 25): (10, 0.0, 0.00195),
@@ -86,6 +111,44 @@ n_checks += 1
 changed = wl[wl.decision_changes_under_approx].index.tolist()
 if sorted(changed) != [("Iris", 5), ("Iris", 25)]:
     fails.append(f"Kepekaan aproksimasi normal: pasangan berubah={changed}, naskah: Iris k=5 dan k=25")
+for k, (p_ap, p_corr) in {5: (0.00737, 0.066), 25: (0.00691, 0.062)}.items():
+    got_ap = float(wl.loc[("Iris", k), "p_raw_normal_approx"])
+    check(f"Teks aproksimasi normal Iris k={k} p mentah", got_ap, p_ap, 0.0000051)
+    check(f"Teks aproksimasi normal Iris k={k} p terkoreksi", min(1.0, 9 * got_ap), p_corr, 0.00051)
+
+# ------------------------------------------------------------------ Shapiro-Wilk (klaim teks: semua p < 0,001)
+sw = pd.read_csv(R / "shapiro_wilk.csv")
+check("Shapiro-Wilk: jumlah p < 0,001", int((sw["p_value"] < 0.001).sum()), len(sw), 0)
+
+# ------------------------------------------------------------------ Regresi pembulatan/tie Wilcoxon
+# Hitung ulang dari accuracy_per_fold.csv: rata-rata per seed TIDAK dibulatkan sebelum
+# dikurangkan; hanya selisih akhir yang dibulatkan 10 desimal. W dan p kemudian dihitung
+# dengan permutasi tanda eksak (peringkat rata-rata untuk ties). Pemeriksaan ini gagal bila
+# seseorang mengembalikan pembulatan deret sebelum pengurangan: ties pecah dan W/p berubah.
+fold = pd.read_csv(R / "accuracy_per_fold.csv")
+for ds, sub in wl.groupby(level="dataset", sort=False):
+    best_k = int(sub["best_k"].iloc[0])
+    M_raw = fold[fold.dataset == ds].pivot_table(
+        index="seed", columns="k", values="accuracy", aggfunc="mean")[K_VALUES]
+    for (_, k), row in sub.iterrows():
+        d = np.round(M_raw[best_k].to_numpy() - M_raw[k].to_numpy(), 10)
+        n_ex, w_ex, p_ex = wilcoxon_exact_from_diffs(d)
+        check(f"Wilcoxon {ds} k={k} n efektif (data mentah)", n_ex, row.n_effective, 0)
+        check(f"Wilcoxon {ds} k={k} W (tie rata-rata eksak)", w_ex, row.statistic_W, 1e-12)
+        check(f"Wilcoxon {ds} k={k} p (permutasi tanda eksak)", p_ex, row.p_raw, 1e-12)
+
+# Kasus diagnostik: Wine k*=31 vs k=5. Tiga selisih 1/180 harus tetap kembar setelah
+# pembulatan selisih, sehingga |d| unik = 4 (bukan 6 bila deret dibulatkan lebih dulu).
+M_wine = fold[fold.dataset == "Wine"].pivot_table(
+    index="seed", columns="k", values="accuracy", aggfunc="mean")[K_VALUES]
+d_wine = np.round(M_wine[31].to_numpy() - M_wine[5].to_numpy(), 10)
+check("Tie Wine k=31 vs 5: jumlah |d| unik (pembulatan selisih)",
+      np.unique(np.abs(d_wine[d_wine != 0])).size, 4, 0)
+# Pendekatan lama (bulatkan deret lebih dulu) memecah tiga selisih 1/180 menjadi dua nilai;
+# jumlah |d| unik menjadi 6. Angka ini didokumentasikan agar regresi mudah dikenali.
+d_wine_series = (M_wine.round(10)[31] - M_wine.round(10)[5]).to_numpy()
+check("Tie Wine k=31 vs 5: jumlah |d| unik (pembulatan deret, kondisi bug)",
+      np.unique(np.abs(d_wine_series[d_wine_series != 0])).size, 6, 0)
 
 # ------------------------------------------------------------------ Peringkat rata-rata (Gambar 4)
 rk = pd.read_csv(R / "average_ranks.csv").set_index(["dataset", "k"])["mean_rank"]

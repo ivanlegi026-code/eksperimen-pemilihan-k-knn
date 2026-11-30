@@ -100,13 +100,19 @@ untuk kelima realisasi.
 1. **Satuan analisis.** Uji Friedman dan Wilcoxon memakai matriks 10 blok (seed) x 10 perlakuan (*k*) berisi
    rata-rata 10 lipatan per pengulangan, bukan 100 lipatan sebagai pengamatan independen
    (`repeat_mean_matrix` di `src/statistical_analysis.py`).
-2. **Pembulatan sebelum uji peringkat.** Rata-rata pengulangan dibulatkan ke **10 desimal** sebelum Friedman
-   *maupun* Wilcoxon, supaya derau floating-point ~1e-14 tidak memecah nilai yang secara eksak sama (ties).
-   Tanpa pembulatan, χ² Friedman pada Iris menjadi 57,63 alih-alih 58,71. Karena itu
-   `results/accuracy_per_fold.csv` disimpan dengan presisi penuh; pembulatan kolom CSV sendiri akan mengubah hasil.
+2. **Pembulatan dan penanganan ties.** Untuk Friedman dan peringkat per lipatan, rata-rata pengulangan
+   dibulatkan ke **10 desimal** agar derau floating-point ~1e-14 tidak memecah nilai yang secara eksak
+   sama (ties). Untuk Wilcoxon, rata-rata mentah **tidak** dibulatkan lebih dulu; selisihnya yang
+   dibulatkan 10 desimal: `d = (raw_mean_best - raw_mean_k).round(10)`. Membulatkan rata-rata sebelum
+   pengurangan dapat memecah selisih sejati yang sama (misalnya 1/180 pada Wine) menjadi dua nilai yang
+   berbeda ~1e-10, sehingga peringkat rata-rata, W, dan p berubah. Tanpa pembulatan deret, χ² Friedman
+   Iris tidak stabil karena ties pecah; nilai 58,71 adalah hasil dengan pembulatan 10 desimal. Karena itu
+   `results/accuracy_per_fold.csv` disimpan dengan presisi penuh; pembulatan kolom CSV sendiri akan
+   mengubah hasil.
 3. **Friedman terkoreksi ties.** Nilai χ² yang dilaporkan berasal dari `scipy.stats.friedmanchisquare`
    (terkoreksi); kolom `chi2_uncorrected` memuat Persamaan (4) tanpa koreksi.
-4. **Wilcoxon.** `zero_method="wilcox"`, dua sisi, `method="auto"` (eksak untuk n kecil tanpa ties);
+4. **Wilcoxon.** `zero_method="wilcox"`, dua sisi, `method="auto"`; selisih dihitung dari rata-rata
+   pengulangan mentah lalu dibulatkan 10 desimal, dan peringkat rata-rata dipakai untuk ties.
    *p* terkoreksi = min(1; 9 x *p*); ambang keputusan 0,05/9 = 0,00556.
 5. **Pemilihan *k* terbaik.** *k** = *k* dengan rata-rata akurasi 100 lipatan tertinggi pada data yang sama
    dengan yang diuji, sehingga akurasinya berpotensi optimistis; nested CV hanya perkiraan kasar optimisme itu
@@ -120,12 +126,34 @@ untuk kelima realisasi.
 ## Verifikasi
 
 `python src/verify_reproduction.py` membandingkan hasil dengan angka yang tertulis pada naskah: Tabel 1, 3, 4, 5,
-6, 7, 8, peringkat rata-rata pada teks, η², dan pemeriksaan kepekaan aproksimasi normal. Skrip keluar dengan kode 0
-bila semuanya cocok. Hasil yang dikomit pada repositori ini lolos seluruh pemeriksaan.
+6, 7, 8, peringkat rata-rata pada teks, η², dan pemeriksaan kepekaan aproksimasi normal. Sejak perbaikan Wilcoxon,
+skrip juga menghitung ulang rata-rata per seed dari data mentah dan memverifikasi W/p dengan permutasi tanda eksak
+(peringkat rata-rata untuk ties). Skrip keluar dengan kode 0 bila semuanya cocok; saat ini 352 pemeriksaan lulus.
 
-Pipeline dijalankan pada dua lingkungan yang berbeda dan memberi angka yang sama: (a) versi pada `requirements.txt`
-dan (b) versi yang lebih baru (scikit-learn 1.9.1, NumPy 2.5.4, pandas 3.0.6, SciPy 1.18.1). Ini wajar karena KNN
-bersifat deterministik; yang rentan hanyalah pembulatan nilai kembar, yang sudah ditangani seperti dijelaskan di atas.
+Pipeline lengkap dijalankan ulang pada 30 November 2026 di environment bersih Python 3.12.13 dengan versi persis
+`requirements.txt`. Seluruh nilai akurasi, F1, Friedman, Kendall's W, peringkat, ANOVA/Tukey, dan nested CV cocok
+dengan hasil yang dikomit; satu-satunya perubahan numerik yang disengaja adalah lima baris Wilcoxon (lihat riwayat
+di bawah). Analisis statistik juga diuji dengan SciPy 1.18.1, NumPy 2.5.5, pandas 3.1.1, dan scikit-learn 1.9.1
+dan memberi W/p yang sama. KNN bersifat deterministik; yang rentan hanyalah pembulatan nilai kembar.
+
+## Riwayat perbaikan (30 November 2026)
+
+Rerun lingkungan bersih menemukan bahwa `repeat_mean_matrix` membulatkan rata-rata per seed **sebelum** Wilcoxon.
+Dua selisih sejati yang sama (misalnya 1/180 pada Wine) dapat berbeda ~1e-10 setelah masing-masing rata-rata
+dibulatkan, sehingga ties pecah dan peringkat rata-rata berubah. Perbaikannya: rata-rata mentah dipakai untuk
+mengurangkan, lalu selisih akhir dibulatkan 10 desimal, `d = (raw_mean_best - raw_mean_k).round(10)`.
+
+Dampaknya pada 27 perbandingan Wilcoxon:
+
+- 5 baris berubah pada W dan/atau p mentah: Wine k = 5, 9, 21, 25 dan Breast Cancer k = 3.
+- 2 baris berubah pada p terkoreksi Bonferroni: Wine k = 5 (0,2109 → 0,1758) dan k = 9 (0,3164 → 0,4219).
+- 0 baris berubah pada n efektif, tanda †, atau keputusan signifikansi.
+- Friedman, Kendall's W, peringkat, ANOVA/Tukey, dan seluruh hasil nested CV tidak berubah.
+- Nilai p aproksimasi normal berubah pada 19 baris karena tie yang dipulihkan; dua keputusan yang sensitif
+  (Iris k = 5 dan k = 25) tetap sama.
+
+Rincian before/after ada di [`validation/wilcoxon_before_after.csv`](validation/wilcoxon_before_after.csv) dan
+laporan validasi di [`validation/LAPORAN_VALIDASI_2026-11-30.md`](validation/LAPORAN_VALIDASI_2026-11-30.md).
 
 ## Batasan
 
