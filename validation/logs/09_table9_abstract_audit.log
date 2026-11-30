@@ -1,0 +1,30 @@
+Audit Tabel 9 (perbandingan penelitian terdahulu) - tingkat abstrak, 30 November 2026
+Sumber metadata: Crossref API (https://api.crossref.org/works/<DOI>).
+
+1. Kartini et al. (2022), DOI 10.23960/komputasi.v10i1.2965
+   Abstrak: data splitting 90:10, 80:20, 70:30; k = {1, 3, 5, 7, 9, 11}; akurasi tertinggi 0,86
+   pada 90% data latih / 10% data uji dengan k = 3.
+   -> Cocok dengan Tabel 9: "k = 3 terbaik; akurasi 0,86 pada pembagian 90:10".
+
+2. Celik (2022), DOI 10.53608/estudambilisim.1071335
+   Abstrak: kNN pada Iris dengan Orange; k = 15 adalah nilai paling sesuai, akurasi 98,67%.
+   -> Cocok dengan k = 15 dan 98,67%. Nilai terendah 96,00% pada k = 3 dan rentang 3-23 TIDAK
+      terlihat di abstrak; teks lengkap tidak diakses ulang. Angka tersebut tidak diubah.
+
+3. Gunawan et al. (2025), DOI 10.60083/jidt.vi0.661
+   Abstrak: berita BBC, lima kategori; k = 1-50; 5-fold CV; data seimbang dengan k = 11 memberi
+   akurasi, presisi, recall, dan F1 95%.
+   -> Cocok dengan Tabel 9.
+
+4. Pratama & Salam (2025), DOI 10.30871/jaic.v9i3.9353
+   Abstrak: Pima Indians Diabetes; Min-Max, Z-Score, Decimal Scaling; akurasi tertinggi 0,8117
+   pada Min-Max.
+   -> Cocok dengan Tabel 9.
+
+5. Ibrahim Akbar et al. (2026), DOI 10.35957/algoritme.v6i2.13274
+   Abstrak: KNN dengan K = 5 dari Elbow Method; skenario 70:30, 80:20, 90:10; akurasi terbaik 90%
+   pada 70:30.
+   -> Cocok dengan Tabel 9.
+
+Kesimpulan: angka Tabel 9 yang dapat diperiksa dari abstrak cocok. Satu angka Celik (96,00% pada
+k = 3) belum terverifikasi independen dan sengaja dibiarkan; tidak ada angka yang diubah tanpa sumber.

@@ -1,0 +1,22 @@
+352 pemeriksaan dijalankan; 20 berbeda dari naskah.
+  BEDA: Tabel 5 Wine k=5 W: hasil=np.float64(3.5) naskah=2.5
+  BEDA: Tabel 5 Wine k=5 p mentah: hasil=np.float64(0.0234375) naskah=0.01953
+  BEDA: Tabel 5 Wine k=9 p mentah: hasil=np.float64(0.03515625) naskah=0.04688
+  BEDA: Tabel 5 Wine k=21 W: hasil=np.float64(14.5) naskah=14.0
+  BEDA: Tabel 5 Wine k=21 p mentah: hasil=np.float64(0.201171875) naskah=0.17773
+  BEDA: Tabel 5 Wine k=25 p mentah: hasil=np.float64(0.375) naskah=0.40625
+  BEDA: Tabel 5 Breast Cancer k=3 W: hasil=np.float64(22.5) naskah=23.0
+  BEDA: Tabel 5 Breast Cancer k=3 p mentah: hasil=np.float64(0.642578125) naskah=0.69922
+  BEDA: Teks aproksimasi normal Iris k=5 p mentah: hasil=0.007579281943 naskah=0.00737
+  BEDA: Teks aproksimasi normal Iris k=5 p terkoreksi: hasil=0.068213537487 naskah=0.066
+  BEDA: Teks aproksimasi normal Iris k=25 p mentah: hasil=0.007264382942 naskah=0.00691
+  BEDA: Teks aproksimasi normal Iris k=25 p terkoreksi: hasil=0.06537944647800001 naskah=0.062
+  BEDA: Wilcoxon Wine k=5 W (tie rata-rata eksak): hasil=2.5 naskah=3.5
+  BEDA: Wilcoxon Wine k=5 p (permutasi tanda eksak): hasil=0.01953125 naskah=0.0234375
+  BEDA: Wilcoxon Wine k=9 p (permutasi tanda eksak): hasil=0.046875 naskah=0.03515625
+  BEDA: Wilcoxon Wine k=21 W (tie rata-rata eksak): hasil=14.0 naskah=14.5
+  BEDA: Wilcoxon Wine k=21 p (permutasi tanda eksak): hasil=0.177734375 naskah=0.201171875
+  BEDA: Wilcoxon Wine k=25 p (permutasi tanda eksak): hasil=0.40625 naskah=0.375
+  BEDA: Wilcoxon Breast Cancer k=3 W (tie rata-rata eksak): hasil=23.0 naskah=22.5
+  BEDA: Wilcoxon Breast Cancer k=3 p (permutasi tanda eksak): hasil=0.69921875 naskah=0.642578125
+EXIT=1

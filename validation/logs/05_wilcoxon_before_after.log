@@ -1,0 +1,20 @@
+ringkasan perubahan 27 baris:
+  n_effective: 0 baris berubah
+  statistic_W: 3 baris berubah
+  p_raw: 5 baris berubah
+  p_bonferroni: 2 baris berubah
+  significant: 0 baris berubah
+  cannot_be_significant: 0 baris berubah
+  p_raw_normal_approx: 19 baris berubah
+  decision_changes_under_approx: 0 baris berubah
+
+5 baris dengan perubahan W/p eksak:
+      dataset  k_vs  statistic_W_before  statistic_W_after  p_raw_before  p_raw_after  p_bonferroni_before  p_bonferroni_after  significant_before  significant_after
+         Wine     5                 3.5                2.5      0.023438     0.019531             0.210938            0.175781               False              False
+         Wine     9                 5.0                5.0      0.035156     0.046875             0.316406            0.421875               False              False
+         Wine    21                14.5               14.0      0.201172     0.177734             1.000000            1.000000               False              False
+         Wine    25                 8.0                8.0      0.375000     0.406250             1.000000            1.000000               False              False
+Breast Cancer     3                22.5               23.0      0.642578     0.699219             1.000000            1.000000               False              False
+
+keputusan signifikan identik: True
+n efektif identik: True

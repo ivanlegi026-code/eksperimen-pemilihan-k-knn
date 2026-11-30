@@ -1,0 +1,17 @@
+[selesai] Iris offset=0
+[selesai] Iris offset=100
+[selesai] Iris offset=200
+[selesai] Iris offset=300
+[selesai] Iris offset=400
+[selesai] Wine offset=0
+[selesai] Wine offset=100
+[selesai] Wine offset=200
+[selesai] Wine offset=300
+[selesai] Wine offset=400
+[selesai] Breast Cancer offset=0
+[selesai] Breast Cancer offset=100
+[selesai] Breast Cancer offset=200
+[selesai] Breast Cancer offset=300
+[selesai] Breast Cancer offset=400
+Tersimpan: nested_cv_folds.csv, nested_cv_results.csv, nested_cv_summary.csv
+EXIT=0 ELAPSED_SEC=282

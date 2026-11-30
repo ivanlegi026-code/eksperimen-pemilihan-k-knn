@@ -1,0 +1,6 @@
+python 3.12.13 (main, Apr 14 2026, 14:31:26) [MSC v.1944 64 bit (AMD64)]
+numpy 2.4.6
+pandas 3.0.3
+scipy 1.17.1
+scikit-learn 1.9.0
+statsmodels 0.15.0
