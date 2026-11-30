@@ -12,8 +12,9 @@ Unit analisis (lihat subbab "Unit Analisis dan Struktur Data Statistik" pada nas
   per pengulangan (seed). Matriks uji berukuran 10 blok (seed) x 10 perlakuan (k).
 
 Catatan pembulatan (penting untuk reproduksibilitas):
-  * Friedman dan peringkat per lipatan memakai rata-rata pengulangan yang dibulatkan 10 desimal,
-    agar derau floating-point tidak memecah nilai yang secara eksak sama (ties).
+  * Friedman memakai rata-rata pengulangan yang dibulatkan 10 desimal; peringkat per lipatan
+    membulatkan akurasi tiap lipatan 10 desimal. Ini mencegah derau floating-point memecah nilai
+    yang secara eksak sama (ties).
   * Wilcoxon TIDAK mengurangkan rata-rata yang sudah dibulatkan. Selisih dihitung dari rata-rata
     mentah, lalu selisihnya saja yang dibulatkan 10 desimal:
         d = (raw_mean_best - raw_mean_k).round(10)
@@ -43,14 +44,14 @@ def repeat_mean_matrix(g: pd.DataFrame, *, round_decimals: int | None = ROUND_DE
     """Matriks 10 blok (seed) x 10 perlakuan (k): rata-rata 10 lipatan per seed (Persamaan 3).
 
     round_decimals=None mengembalikan rata-rata mentah (presisi penuh). Pembulatan deret hanya
-    dipakai untuk Friedman dan peringkat per lipatan; Wilcoxon memakai rata-rata mentah dan
-    membulatkan selisih antar-perlakuan (lihat main()).
+    dipakai untuk Friedman; peringkat per lipatan membulatkan nilai tiap lipatan di main(),
+    sedangkan Wilcoxon memakai rata-rata mentah dan membulatkan selisih (lihat main()).
     """
     M = g.pivot_table(index="seed", columns="k", values="accuracy", aggfunc="mean")[K_VALUES]
     if round_decimals is None:
         return M
-    # Pembulatan 10 desimal untuk Friedman dan peringkat per lipatan: derau floating-point
-    # ~1e-14 pada rata-rata 10 lipatan dapat memecah nilai yang secara eksak sama (ties).
+    # Pembulatan 10 desimal untuk Friedman: derau floating-point ~1e-14 pada rata-rata
+    # 10 lipatan dapat memecah nilai yang secara eksak sama (ties).
     return M.round(round_decimals)
 
 
@@ -98,7 +99,7 @@ def main() -> None:
 
     for ds, g in df.groupby("dataset", sort=False):
         M_raw = repeat_mean_matrix(g, round_decimals=None)   # presisi penuh, untuk Wilcoxon
-        M = M_raw.round(ROUND_DECIMALS)                      # untuk Friedman dan peringkat
+        M = M_raw.round(ROUND_DECIMALS)                      # untuk Friedman
         n_blocks, n_treat = M.shape
 
         # k terbaik = rata-rata tertinggi dari 100 nilai lipatan (data yang sama dengan pengujian)

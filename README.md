@@ -100,10 +100,11 @@ untuk kelima realisasi.
 1. **Satuan analisis.** Uji Friedman dan Wilcoxon memakai matriks 10 blok (seed) x 10 perlakuan (*k*) berisi
    rata-rata 10 lipatan per pengulangan, bukan 100 lipatan sebagai pengamatan independen
    (`repeat_mean_matrix` di `src/statistical_analysis.py`).
-2. **Pembulatan dan penanganan ties.** Untuk Friedman dan peringkat per lipatan, rata-rata pengulangan
-   dibulatkan ke **10 desimal** agar derau floating-point ~1e-14 tidak memecah nilai yang secara eksak
-   sama (ties). Untuk Wilcoxon, rata-rata mentah **tidak** dibulatkan lebih dulu; selisihnya yang
-   dibulatkan 10 desimal: `d = (raw_mean_best - raw_mean_k).round(10)`. Membulatkan rata-rata sebelum
+2. **Pembulatan dan penanganan ties.** Untuk Friedman, rata-rata pengulangan dibulatkan ke **10 desimal**;
+   untuk peringkat per lipatan, akurasi tiap lipatan dibulatkan ke 10 desimal sebelum diberi peringkat.
+   Ini mencegah derau floating-point ~1e-14 memecah nilai yang secara eksak sama (ties). Untuk Wilcoxon,
+   rata-rata mentah **tidak** dibulatkan lebih dulu; selisihnya yang dibulatkan 10 desimal:
+   `d = (raw_mean_best - raw_mean_k).round(10)`. Membulatkan rata-rata sebelum
    pengurangan dapat memecah selisih sejati yang sama (misalnya 1/180 pada Wine) menjadi dua nilai yang
    berbeda ~1e-10, sehingga peringkat rata-rata, W, dan p berubah. Tanpa pembulatan deret, χ² Friedman
    Iris tidak stabil karena ties pecah; nilai 58,71 adalah hasil dengan pembulatan 10 desimal. Karena itu

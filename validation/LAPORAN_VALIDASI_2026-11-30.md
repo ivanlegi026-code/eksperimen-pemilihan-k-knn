@@ -62,8 +62,9 @@ W berubah dari 2,5 (eksak) menjadi 3,5 (pipeline lama).
 ### 3.2 Perbaikan
 
 - `repeat_mean_matrix(g, round_decimals=None)` mengembalikan rata-rata mentah.
-- Friedman dan peringkat per lipatan tetap memakai `M_raw.round(10)`; ini sudah terbukti setara dengan
-  aritmetika rasional eksak (χ² = 58,7137 / 43,6185 / 80,8337).
+- Friedman tetap memakai rata-rata pengulangan yang dibulatkan 10 desimal; peringkat per lipatan tetap
+  membulatkan akurasi tiap lipatan. Ini sudah terbukti setara dengan aritmetika rasional eksak
+  (χ² = 58,7137 / 43,6185 / 80,8337).
 - Wilcoxon memakai rata-rata mentah dan membulatkan **selisih akhir** 10 desimal.
 - `zero_method="wilcox"`, uji dua sisi, `method="auto"`, dan Bonferroni 9 perbandingan tidak berubah.
 
